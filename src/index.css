@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #ffffff;
+  --color-on-primary: #32302a;
+  --color-primary-container: #e7e2d8;
+  --color-on-primary-container: #32302a;
+  --color-secondary: #cac6c1;
+  --color-on-secondary: #32302d;
+  --color-secondary-container: #484743;
+  --color-on-secondary-container: #e5e2de;
+  --color-tertiary: #e7e1e6;
+  --color-on-tertiary: #322f33;
+  --color-background: #131311;
+  --color-on-background: #e5e2de;
+  --color-surface: #131311;
+  --color-surface-dim: #0e0e0c;
+  --color-surface-bright: #3a3937;
+  --color-surface-container-lowest: #0e0e0c;
+  --color-surface-container-low: #1c1c1a;
+  --color-surface-container: #20201d;
+  --color-surface-container-high: #2a2a28;
+  --color-surface-container-highest: #353532;
+  --color-on-surface: #e5e2de;
+  --color-on-surface-variant: #cbc6bc;
+  --color-outline: #949087;
+  --color-outline-variant: #49473f;
+  --color-error: #ffb4ab;
+  --color-on-error: #690005;
+  --color-error-container: #93000a;
+  --color-on-error-container: #ffdad6;
+  --color-success: #a8d5ba;
+  --color-on-success: #0d3822;
+  --color-warning: #f2c97d;
+  --color-on-warning: #3d2900;
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-headline: "Playfair Display", Georgia, serif;
+  --font-title: "Raleway", system-ui, sans-serif;
+  --font-body: "Raleway", system-ui, sans-serif;
+  --font-label: "Raleway", system-ui, sans-serif;
+  --font-mono: "Spline Sans Mono", ui-monospace, monospace;
+
+  --text-display-lg: 4.5rem;
+  --text-display-lg--line-height: 4.75rem;
+  --text-display-lg--letter-spacing: -0.0625rem;
+  --text-display-lg-mobile: 2.25rem;
+  --text-display-lg-mobile--line-height: 2.625rem;
+  --text-display-lg-mobile--letter-spacing: -0.03125rem;
+
+  --text-headline-lg: 2.75rem;
+  --text-headline-lg--line-height: 3.125rem;
+  --text-headline-lg--letter-spacing: -0.03125rem;
+  --text-headline-lg-mobile: 1.875rem;
+  --text-headline-lg-mobile--line-height: 2.25rem;
+  --text-headline-lg-mobile--letter-spacing: -0.015625rem;
+
+  --text-headline-md: 1.5rem;
+  --text-headline-md--line-height: 1.875rem;
+  --text-headline-md--letter-spacing: 0rem;
+
+  --text-title-lg: 1rem;
+  --text-title-lg--line-height: 1.5rem;
+  --text-title-lg--letter-spacing: 0rem;
+
+  --text-body-md: 0.9375rem;
+  --text-body-md--line-height: 1.5rem;
+  --text-body-md--letter-spacing: 0.00625rem;
+
+  --text-body-sm: 0.8125rem;
+  --text-body-sm--line-height: 1.25rem;
+  --text-body-sm--letter-spacing: 0.00625rem;
+
+  --text-label-lg: 0.75rem;
+  --text-label-lg--line-height: 1rem;
+  --text-label-lg--letter-spacing: 0.1375rem;
+
+  --text-label-md: 0.8125rem;
+  --text-label-md--line-height: 1.125rem;
+  --text-label-md--letter-spacing: 0.01875rem;
+
+  --text-mono-sm: 0.75rem;
+  --text-mono-sm--line-height: 1.125rem;
+  --text-mono-sm--letter-spacing: 0.03125rem;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 64px;
+  --spacing-section-lg: 80px;
+  --spacing-page-margin: 48px;
+}
+
+@layer base {
+  html {
+    background-color: #131311;
+    color: #e5e2de;
+    color-scheme: dark;
+  }
+
+  /* Subtle custom scrollbar matching dark charcoal stoneware */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0e0e0c;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #353532;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #49473f;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Native date input icon tint for dark mode */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.88) sepia(0.08) saturate(0.2);
+  cursor: pointer;
+}

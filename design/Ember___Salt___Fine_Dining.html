@@ -1,0 +1,294 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ember &amp; Salt — Seasonal Fine Dining</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="dcab8191628e22a7===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFFFFF',
+        'on-primary': '#32302A',
+        'primary-container': '#E7E2D8',
+        'on-primary-container': '#32302A',
+        'secondary': '#CAC6C1',
+        'on-secondary': '#32302D',
+        'secondary-container': '#484743',
+        'on-secondary-container': '#E5E2DE',
+        'tertiary': '#E7E1E6',
+        'on-tertiary': '#322F33',
+        'background': '#131311',
+        'on-background': '#E5E2DE',
+        'surface': '#131311',
+        'surface-dim': '#0E0E0C',
+        'surface-bright': '#3A3937',
+        'surface-container-lowest': '#0E0E0C',
+        'surface-container-low': '#1C1C1A',
+        'surface-container': '#20201D',
+        'surface-container-high': '#2A2A28',
+        'surface-container-highest': '#353532',
+        'on-surface': '#E5E2DE',
+        'on-surface-variant': '#CBC6BC',
+        'outline': '#949087',
+        'outline-variant': '#49473F',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'success': '#A8D5BA',
+        'on-success': '#0D3822',
+        'warning': '#F2C97D',
+        'on-warning': '#3D2900',
+      },
+      borderRadius: {
+        'none': '0px',
+        'DEFAULT': '0px',
+        'sm': '0px',
+        'md': '0px',
+        'lg': '0px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '80px',
+        'page-margin': '48px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['72px', { lineHeight: '76px', letterSpacing: '-1px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['12px', { lineHeight: '16px', letterSpacing: '2.2px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.3px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap;
+      direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-screen flex flex-col bg-surface">
+
+    <!-- Top Navigation -->
+    <header class="w-full border-b border-outline-variant">
+      <div class="max-w-6xl mx-auto px-gutter-lg md:px-page-margin py-gutter-lg flex items-center justify-between gap-gutter-lg">
+        <a href="#home" class="font-headline text-headline-md text-primary whitespace-nowrap">
+          <span data-design-text-token="headline-md">Ember &amp; Salt</span>
+        </a>
+
+        <nav aria-label="Main menu">
+          <ul data-component-id="list-interactive" data-component-type="list" data-component-variant="interactive" class="flex items-center gap-gutter-lg md:gap-gutter-xl">
+            <li>
+              <a href="#home" aria-current="page" class="border-b border-primary pb-gutter-xs text-primary transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Home</span>
+              </a>
+            </li>
+            <li>
+              <a href="#menu" class="text-on-surface-variant hover:text-primary pb-gutter-xs transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Menu</span>
+              </a>
+            </li>
+            <li>
+              <a href="#chef" class="text-on-surface-variant hover:text-primary pb-gutter-xs transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">The Chef</span>
+              </a>
+            </li>
+            <li>
+              <a href="#reserve" class="text-on-surface-variant hover:text-primary pb-gutter-xs transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Reserve</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Hero Section -->
+      <section id="home" class="w-full border-b border-outline-variant">
+        <div class="max-w-6xl mx-auto px-gutter-lg md:px-page-margin py-section grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-center">
+          <div class="md:col-span-5 flex flex-col items-start gap-gutter-lg">
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-primary text-balance">
+              Seasonal<br>Plates
+            </h1>
+
+            <div class="w-12 h-px bg-outline-variant" aria-hidden="true"></div>
+
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-xs text-pretty">
+              A modern fine dining experience inspired by the seasons.
+            </p>
+
+            <!-- COMPONENT: button-primary -->
+            <a href="#reserve" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center border border-primary bg-transparent text-primary px-gutter-xl py-gutter-md rounded-none uppercase hover:bg-primary hover:text-on-primary focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Reserve a Table</span>
+            </a>
+          </div>
+
+          <div class="md:col-span-7">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDkGueD3W71OU39_bdyV3jCOe0sxr-f9pA3JCtS-ZF611h2agNdcSKnSlbmcAltTVYAXbrpjI5f9YbTBxC4g-f4KjwfDNij0N36Qnv1snsP_C1m1vIImo9jSNMcxTUdp15sqawRHgjkPVoKz7aR787TDSRXv7TREL0LFvRfjAeTnA4wFYlCzv5n7YIBQ0J5EK1j3SM3K24vdHQfgOeDL_iPT07doGxXOwtVgcdg4OLbEQNXmyBAaA" alt="Seared sea scallops plated on dark stoneware with cauliflower purée and charred leek" class="w-full aspect-[4/3] object-cover rounded-none" data-stitch-original-src="ca3b8de390af7a39===../../images/hero_scallops.jpg">
+          </div>
+        </div>
+      </section>
+
+      <!-- Menu Section -->
+      <section id="menu" class="w-full border-b border-outline-variant">
+        <div class="max-w-6xl mx-auto px-gutter-lg md:px-page-margin py-section grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-center">
+          <div class="md:col-span-6">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDRg0DYCYpQQaZJXL97fGRYnyI5Cw1WLycLFIp6OxfY3mM6Ov1ZHLXKtU6fZdGb7vN2oh-bdXXsw1MgMYBU4r3AvVtKD6OoMJ5kxinks_VbNcNcL77nig26ntzIsJKPbhhxa9eaGZeN0D8sYl83vJiahOW2adKfONxAnfjstHheDqh4XiiWmrQRCI224NMr7STzDfUm4bOCST0O1bHMiaXsYdv6TBPj03x5a5TTRdm1cFEK" alt="Herb-crusted seared lamb loin with glazed baby carrots and edible blossoms on speckled stoneware" class="w-full aspect-[4/3] object-cover rounded-none" data-stitch-original-src="7ae067192d2b1478===../../images/menu_lamb.jpg">
+          </div>
+
+          <div class="md:col-span-6 flex flex-col gap-gutter-lg md:pl-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-primary">
+                <span data-design-text-token="headline-lg">Menu</span>
+              </h2>
+              <p class="font-body text-body-md text-on-surface-variant max-w-md text-pretty">
+                <span data-design-text-token="body-md">A seasonal selection that celebrates exceptional ingredients at their peak.</span>
+              </p>
+            </div>
+
+            <!-- COMPONENT: list-two-line -->
+            <ul data-component-id="list-two-line" data-component-type="list" data-component-variant="two-line" class="w-full divide-y divide-outline-variant border-b border-outline-variant">
+              <li class="py-gutter-md flex flex-col gap-gutter-xs">
+                <span data-design-text-token="title-lg" class="font-title text-title-lg text-primary">Roasted Squash Velouté</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Brown butter, roasted seeds, fresh herbs</span>
+              </li>
+              <li class="py-gutter-md flex flex-col gap-gutter-xs">
+                <span data-design-text-token="title-lg" class="font-title text-title-lg text-primary">Seared Sea Scallops</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Cauliflower purée, charred leek, citrus</span>
+              </li>
+              <li class="py-gutter-md flex flex-col gap-gutter-xs">
+                <span data-design-text-token="title-lg" class="font-title text-title-lg text-primary">Herb-Crusted Lamb</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Spring vegetables, rosemary jus</span>
+              </li>
+              <li class="py-gutter-md flex flex-col gap-gutter-xs">
+                <span data-design-text-token="title-lg" class="font-title text-title-lg text-primary">Dark Chocolate Terrine</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Olive oil, sea salt, seasonal fruit</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- The Chef Section -->
+      <section id="chef" class="w-full border-b border-outline-variant">
+        <div class="max-w-6xl mx-auto px-gutter-lg md:px-page-margin py-section grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-center">
+          <div class="md:col-span-5 flex flex-col items-start gap-gutter-lg">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-primary">
+              <span data-design-text-token="headline-lg">The Chef</span>
+            </h2>
+
+            <p class="font-body text-body-md text-on-surface-variant max-w-sm text-pretty">
+              <span data-design-text-token="body-md">A passion for honest ingredients and thoughtful technique, shaped by the rhythm of the seasons.</span>
+            </p>
+
+            <!-- COMPONENT: button-primary -->
+            <button type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center border border-primary bg-transparent text-primary px-gutter-xl py-gutter-md rounded-none uppercase hover:bg-primary hover:text-on-primary focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Meet the Chef</span>
+            </button>
+          </div>
+
+          <div class="md:col-span-7">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAEX8stAwSec_YyvUekA_S976IaOCcmxqf8UEnY8Lvq9Ju6Qj5OAGD2Ew3J2HtHNBDvmy-z8pJ7NaTPJqlP2Z_WQMSfChZ8J-igmjRzhxdPiKbnZWeIvOPL5hKsX0NtcZMMAfJtUh672Bc4lLIih5eUJOCRHxnlKMY1-BYlhV0DlqPrnB7xDF7fcIibtF-rx__CeJNPMipw05pLV1_WwWrArYZ7vAN1HlnyMh65gL8ptC7Gb37H" alt="Executive chef carefully plating a seasonal dish with culinary tweezers" class="w-full aspect-[16/9] object-cover rounded-none" data-stitch-original-src="140aaa544213c82c===../../images/chef_plating.jpg">
+          </div>
+        </div>
+      </section>
+
+      <!-- Reserve Section -->
+      <section id="reserve" class="w-full border-b border-outline-variant">
+        <div class="max-w-6xl mx-auto px-gutter-lg md:px-page-margin py-section grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-center">
+          <div class="md:col-span-7">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC7KIhsI8iCDJtut5omGpqa1ETkjDlR4ZYXZaMbOP_yfKhn-_E__oaH15rXdtGeULZBwUYXK73pPvzmlKl_MT99JRhwKDr2EYiJQS9ptNyq-HpH78kK7Cr76PVmNBMt3cyhExlgQjhLgTTlJxYtt0N_PaETp1t8hW2pWZcnFM6_rmYDRPQy0sqCG1HehlUqaE64XeeDCgyXGynKSi0CGEE4qzNm5kLy0GoUACnudp8QztnXfOgA" alt="Candlelit fine dining table set with crystal wine glasses and white blossoms" class="w-full aspect-[16/9] object-cover rounded-none" data-stitch-original-src="77bd907d9220ac71===../../images/reserve_table.jpg">
+          </div>
+
+          <div class="md:col-span-5 flex flex-col items-start gap-gutter-lg md:pl-gutter-lg">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-primary">
+              <span data-design-text-token="headline-lg">Reserve</span>
+            </h2>
+
+            <p class="font-body text-body-md text-on-surface-variant max-w-xs text-pretty">
+              <span data-design-text-token="body-md">Join us for a seasonal dining experience at Ember &amp; Salt.</span>
+            </p>
+
+            <!-- COMPONENT: button-primary -->
+            <button type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center border border-primary bg-transparent text-primary px-gutter-xl py-gutter-md rounded-none uppercase hover:bg-primary hover:text-on-primary focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Reserve a Table</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full">
+      <div class="max-w-6xl mx-auto px-gutter-lg md:px-page-margin py-gutter-xl grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-center">
+        <div>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-primary">Ember &amp; Salt</span>
+        </div>
+
+        <div class="md:border-l md:border-outline-variant md:pl-gutter-xl flex flex-col gap-gutter-xs">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">128 Maple Avenue</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Rivermere, CA</span>
+        </div>
+
+        <div class="md:border-l md:border-outline-variant md:pl-gutter-xl flex flex-col gap-gutter-xs">
+          <span data-design-text-token="body-sm" class="font-title text-body-sm text-primary">Hours</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Wed – Sun, 5:00 PM – 10:00 PM</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+
+
+</body></html>

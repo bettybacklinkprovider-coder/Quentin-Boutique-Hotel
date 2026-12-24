@@ -1,0 +1,6 @@
+{
+  "name": "Quentin Boutique Hotel — Amsterdam",
+  "description": "A refined urban sanctuary and boutique hotel experience in the heart of Amsterdam, featuring designer canal suites, artisanal breakfast, and intimate hospitality.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
